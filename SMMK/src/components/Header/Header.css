@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600&display=swap');
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 64px;
+  padding: 0 2rem;
+  background: #0d0d0d;
+  border-bottom: 1px solid #1f1f1f;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: 'Manrope', sans-serif;
+}
+
+.header__logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  color: #FF4D1C;
+  letter-spacing: 2px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+
+.header__nav {
+  display: flex;
+  gap: 1.2rem;
+  flex: 1;
+}
+
+.header__nav-link {
+  color: #aaa;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.header__nav-link:hover,
+.header__nav-link.active {
+  color: #fff;
+}
+
+.header__lang {
+  display: flex;
+  gap: 4px;
+}
+.header__lang-item {
+  font-size: 12px;
+  color: #666;
+  cursor: pointer;
+  padding: 3px 7px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.header__lang-item:hover { color: #fff; background: #1f1f1f; }
+.header__lang-item.active { color: #FF4D1C; }
+
+.header__btn-lk {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #ccc;
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Manrope', sans-serif;
+  transition: border-color 0.2s;
+}
+.header__btn-lk:hover { border-color: #666; color: #fff; }
+
+.header__btn-apply {
+  background: #FF4D1C;
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Manrope', sans-serif;
+  transition: opacity 0.2s;
+}
+.header__btn-apply:hover { opacity: 0.85; }
+
+.header__ai-badge {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 77, 28, 0.3);
+  color: #FF4D1C;
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Manrope', sans-serif;
+}
+
+.header__ai-dot {
+  width: 6px;
+  height: 6px;
+  background: #FF4D1C;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}

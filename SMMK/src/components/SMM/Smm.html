@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<!-- saved from url=(0101)file:///C:/Users/user/Desktop/%D0%91%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80%D0%B8%D1%8F.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <!--Личный кабинет SMM KADR — Финансовый Учет v10 --> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMM KADR — Финансовый Учет v10</title>
+<link rel="stylesheet" href="SMM.css">    <style>
+        :root {
+            --bg-main: #0b0d10;
+            --bg-card: #15181e;
+            --bg-card-hover: #1b1e26;
+            --bg-input: #0b0d10;
+            --border-color: #272c36;
+            --border-hover: #3b4250;
+            
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #6366f1;
+            
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-main); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+        .app { padding: 30px 20px; max-width: 1200px; margin: auto; }
+        
+        /* Typography & Colors */
+        .green { color: var(--success); }
+        .blue { color: var(--primary); }
+        .red { color: var(--danger); }
+        .orange { color: var(--warning); }
+        
+        .section-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; color: #fff; letter-spacing: -0.02em; }
+        
+        /* Header */
+        .main-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(99,102,241,0.05) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: var(--radius-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        .main-header::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+        .main-header h1 {
+            font-size: 28px;
+            letter-spacing: 1px;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: border-color 0.3s ease;
+        }
+        .card:hover { border-color: var(--border-hover); }
+
+        /* Stats Grid */
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+        .stat {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .stat:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+        .stat-label { color: var(--text-muted); font-size: 13px; font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-value { font-size: 26px; font-weight: 800; }
+
+        /* Tabs */
+        .tabs {
+            display: flex; gap: 8px; margin-bottom: 30px; overflow-x: auto; 
+            padding: 6px; background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-color);
+        }
+        .tab {
+            flex: 1; border: none; background: transparent; color: var(--text-muted);
+            padding: 12px 24px; border-radius: 12px; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600; font-size: 14px; white-space: nowrap;
+        }
+        .tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .tab.active { background: var(--primary); color: #fff; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+
+        /* Forms & Inputs */
+        input, select, textarea {
+            width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-color);
+            background: var(--bg-input); color: #fff; padding: 14px 16px; font-size: 14px;
+            font-family: inherit; transition: all 0.2s ease; outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+        input::placeholder, textarea::placeholder { color: #4b5563; }
+        textarea { resize: vertical; min-height: 100px; }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+        
+        @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; gap: 15px; } }
+
+        /* Buttons */
+        .btn {
+            height: 44px; border: none; border-radius: var(--radius-md); padding: 0 20px;
+            cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s ease;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn:active { transform: scale(0.97); }
+        
+        .btn.primary { background: var(--primary); color: #fff; }
+        .btn.primary:hover { background: var(--primary-hover); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+        
+        .btn.danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+        .btn.danger:hover { background: var(--danger); color: #fff; }
+        
+        .btn.success { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .btn.success:hover { background: var(--success); color: #fff; }
+        
+        .btn.warning { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+        .btn.warning:hover { background: var(--warning); color: #fff; }
+
+        .btn.edit { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn.edit:hover { background: var(--border-hover); }
+
+        .btn.default { background: var(--border-color); color: #fff; }
+        .btn.default:hover { background: var(--border-hover); }
+
+        .btn.small { height: 34px; padding: 0 12px; font-size: 12px; }
+
+        .action-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        /* Tables */
+        .table-responsive { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: rgba(255,255,255,0.02); color: var(--text-muted); font-size: 12px; font-weight: 600; padding: 16px; text-transform: uppercase; border-bottom: 1px solid var(--border-color); }
+        td { padding: 16px; border-bottom: 1px solid var(--border-color); vertical-align: middle; transition: background 0.2s; }
+        tbody tr:hover td { background: rgba(255,255,255,0.02); }
+        tbody tr:last-child td { border-bottom: none; }
+
+        /* Project specific */
+        .worker-tag {
+            background: var(--bg-main); border-radius: var(--radius-md); padding: 16px; 
+            margin: 12px 0; border: 1px solid var(--border-color);
+        }
+        .tag-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; font-size: 15px; }
+        
+        .status-badge { padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; }
+        .status-in-progress { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+        .status-completed { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .project-note { background: rgba(59, 130, 246, 0.05); border-left: 3px solid var(--primary); padding: 14px; margin: 16px 0; font-size: 13px; color: #d1d5db; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+        .worker-table-note { font-size: 12px; color: var(--info); margin-top: 8px; padding: 8px 12px; background: rgba(99, 102, 241, 0.1); border-radius: var(--radius-sm); }
+
+        /* Sections & Animations */
+        .section { display: none; animation: fadeIn 0.4s ease forwards; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 15px;}
+        .divider { height: 1px; background: var(--border-color); margin: 20px 0; }
+        
+        /* Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+            display: none; align-items: center; justify-content: center; z-index: 100;
+            padding: 20px;
+        }
+        .modal-overlay .card { width: 100%; max-width: 480px; margin: 0; animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* Reports */
+        .report-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .report-card { background: var(--bg-card); border-radius: var(--radius-lg); padding: 24px; border: 1px solid var(--border-color); position: relative; }
+        .report-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+        .report-card.rev::before { background: var(--primary); }
+        .report-card.exp::before { background: var(--danger); }
+        .report-card.prof::before { background: var(--success); }
+        .report-card.marg::before { background: var(--warning); }
+        .report-val { font-size: 28px; font-weight: 800; margin-top: 10px; }
+        
+        /* Utilities */
+        .pct-row { background: var(--bg-main); padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px; margin-bottom: 10px; align-items: center;}
+    </style>
+</head>
+<body>
+
+<div class="app">
+  <header class="main-header">
+    <h1>Финансовый журнал SMM KADR</h1>
+  </header>
+
+  <div class="stat-grid" id="global-stats">
+    <div class="stat"><div class="stat-label">Оборот</div><div class="stat-value blue" id="gs-revenue">365&nbsp;500 сом</div></div>
+    <div class="stat"><div class="stat-label">ЗП (Общая)</div><div class="stat-value" id="gs-salaries">247&nbsp;510 сом</div></div>
+    <div class="stat"><div class="stat-label">Выплачено</div><div class="stat-value green" id="gs-paid">1&nbsp;500 сом</div></div>
+    <div class="stat"><div class="stat-label">Долг по ЗП</div><div class="stat-value red" id="gs-debt">246&nbsp;010 сом</div></div>
+    <div class="stat" style="border-bottom: 3px solid var(--success);"><div class="stat-label">Чистая прибыль</div><div class="stat-value green" id="gs-profit">117&nbsp;990 сом</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('projects')">Проекты</button>
+    <button class="tab" onclick="showTab('workers')">Команда</button>
+    <button class="tab" id="btn-tab-new" onclick="showTab('new-project')">Новый проект</button>
+    <button class="tab" onclick="showTab('report')">Отчёт</button>
+  </div>
+
+  <div id="tab-projects" class="section active"><div id="projects-list">
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">психолог (одноразовый)</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 екатерина</span> • 📅 2026-05-08 — 2026-05-09
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">12&nbsp;000 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(10)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(10)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(10)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-10-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(10, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Надыр</span>
+                            <span class="blue">6&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 6&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-10-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(10, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">2&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 2&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-10-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(10, 2)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">2&nbsp;500 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">мебельстан</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 нурсултан</span> • 📅 2026-04-28 — 2026-05-28
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">50&nbsp;000 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(9)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(9)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(9)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">800 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 800 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-9-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(9, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Арсен Абдырахманов</span>
+                            <span class="blue">9&nbsp;698 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 9&nbsp;698 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-9-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(9, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Сайкал</span>
+                            <span class="blue">15&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 15&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-9-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(9, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">3&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 3&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-9-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(9, 3)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">5&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 5&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-9-m-4" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(9, 4)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">16&nbsp;702 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">эра хоум</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 канышай</span> • 📅 2026-05-03 — 2026-06-03
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">50&nbsp;000 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(8)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(8)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(8)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эрлан Кокулов</span>
+                            <span class="blue">8&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 8&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-8-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(8, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Надыр</span>
+                            <span class="blue">15&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 15&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-8-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(8, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">3&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 3&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-8-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(8, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">900 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 900 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-8-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(8, 3)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Радмир Кокоджанов</span>
+                            <span class="blue">1&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-8-m-4" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(8, 4)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">5&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 5&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-8-m-5" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(8, 5)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Арсен Абдырахманов</span>
+                            <span class="blue">5&nbsp;643 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 5&nbsp;643 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-8-m-6" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(8, 6)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">11&nbsp;457 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">Smile</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 изабель</span> • 📅 2026-05-05 — 2026-06-05
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">70&nbsp;000 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(7)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(7)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(7)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Даткайым</span>
+                            <span class="blue">15&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 15&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-7-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(7, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">5&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 5&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-7-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(7, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Радмир Кокоджанов</span>
+                            <span class="blue">22&nbsp;210 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 22&nbsp;210 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-7-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(7, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">3&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 3&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-7-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(7, 3)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">24&nbsp;790 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">Салон красоты</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 перизат</span> • 📅 2026-04-20 — 2026-05-20
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">65&nbsp;000 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(6)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(6)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(6)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Азиза</span>
+                            <span class="blue">18&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 18&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-6-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(6, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">7&nbsp;920 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 7&nbsp;920 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-6-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(6, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Сайкал</span>
+                            <span class="blue">15&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 15&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-6-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(6, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">3&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 3&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-6-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(6, 3)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">5&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 5&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-6-m-4" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(6, 4)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">16&nbsp;080 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">Yumi.kg</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 алтынай</span> • 📅 2026-05-05 — 2026-05-05
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">50&nbsp;000 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(5)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(5)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(5)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Даткайым</span>
+                            <span class="blue">15&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 15&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-5-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(5, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">8&nbsp;910 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 8&nbsp;910 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-5-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(5, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">3&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 3&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-5-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(5, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">5&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 5&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-5-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(5, 3)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">18&nbsp;090 сом</span>
+            </div>
+        </div>
+        <div class="card" style="opacity: 0.8; border-color: var(--success);">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-completed">
+                        ✓ Выполнен
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">электровелик (одноразовый)</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 сохид</span> • 📅 2026-05-07 — 2026-05-08
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">8&nbsp;000 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small default" onclick="toggleStatus(4)">
+                            Вернуть в работу
+                        </button>
+                        <button class="btn edit small" onclick="editProject(4)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(4)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Арсен Абдырахманов</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-4-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(4, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Актан</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-4-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(4, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Рамиль Кадыров</span>
+                            <span class="blue">1&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-4-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(4, 2)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">4&nbsp;000 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">юрист</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 актандил</span> • 📅 2026-04-27 — 2026-04-29
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">10&nbsp;500 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(3)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(3)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(3)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Азиза</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-3-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(3, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">1&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-3-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(3, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Надыр</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-3-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(3, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-3-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(3, 3)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">1&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-3-m-4" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(3, 4)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">5&nbsp;000 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">фастфуд</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 нури</span> • 📅 2026-04-27 — 2026-04-29
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">12&nbsp;500 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(2)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(2)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(2)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">2&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 2&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-2-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(2, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Актан</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-2-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(2, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">1&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-2-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(2, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">2&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 2&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-2-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(2, 3)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">5&nbsp;500 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">цветочный и одежда (одноразовый)</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 венера</span> • 📅 2026-05-06 — 2026-05-10
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">25&nbsp;000 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(1)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(1)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(1)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Салима</span>
+                            <span class="blue">3&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 3&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-1-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(1, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Сайкал</span>
+                            <span class="blue">3&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 3&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-1-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(1, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">4&nbsp;620 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 4&nbsp;620 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-1-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(1, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">2&nbsp;999 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 2&nbsp;999 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-1-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(1, 3)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">2&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 2&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-1-m-4" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(1, 4)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">9&nbsp;381 сом</span>
+            </div>
+        </div>
+        <div class="card" style="">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge status-in-progress">
+                        ↻ В процессе
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">косметолог</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 зарина</span> • 📅 2026-05-08 — 2026-05-13
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">12&nbsp;500 сом</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small success" onclick="toggleStatus(0)">
+                            Завершить
+                        </button>
+                        <button class="btn edit small" onclick="editProject(0)">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(0)">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Гузаль</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-0-m-0" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(0, 0)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Даткайым</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-0-m-1" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(0, 1)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Тариэль Жамалдинов</span>
+                            <span class="blue">2&nbsp;310 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 2&nbsp;310 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-0-m-2" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(0, 2)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Бегимай</span>
+                            <span class="blue">1&nbsp;500 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;500 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-0-m-3" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(0, 3)">Внести</button>
+                        </div>
+                    </div>
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>Эржан</span>
+                            <span class="blue">1&nbsp;000 сом</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: 0 сом</span>
+                            <span class="red" style="font-weight:600;">Остаток: 1&nbsp;000 сом</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-0-m-4" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(0, 4)">Внести</button>
+                        </div>
+                    </div>
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">4&nbsp;690 сом</span>
+            </div>
+        </div></div></div>
+
+  <div id="tab-workers" class="section">
+    <div class="card">
+      <div class="flex-between" style="margin-bottom:1.5rem">
+        <div class="section-title" style="margin:0;">Сотрудники и баланс</div>
+        <button class="btn primary" onclick="openAddWorker()">+ Добавить</button>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>Сотрудник</th><th>Заработано</th><th>Выплачено</th><th>Остаток</th><th>Действия</th></tr>
+          </thead>
+          <tbody id="workers-tbody"><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Рамиль Кадыров</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Руководитель</div>
+                
+            </td>
+            <td style="font-weight:500;">1&nbsp;000 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">1&nbsp;000 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(1)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(1)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(1)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(1)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Радмир Кокоджанов</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Босс</div>
+                <div class="worker-table-note">📝 Красавчик жиесь</div>
+            </td>
+            <td style="font-weight:500;">23&nbsp;210 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">23&nbsp;210 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(2)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(2)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(2)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(2)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Тариэль Жамалдинов</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Руководитель отдела маркетинга</div>
+                <div class="worker-table-note">📝 Тариэль Ониани
+</div>
+            </td>
+            <td style="font-weight:500;">29&nbsp;960 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">29&nbsp;960 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(3)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(3)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(3)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(3)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Арсен Абдырахманов</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Маркетолог</div>
+                <div class="worker-table-note">📝 Вацок</div>
+            </td>
+            <td style="font-weight:500;">16&nbsp;841 сом</td>
+            <td class="green" style="font-weight:500;">1&nbsp;500 сом</td>
+            <td class="red" style="font-weight:700">15&nbsp;341 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(4)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(4)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(4)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(4)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Даткайым</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Мобилограф</div>
+                
+            </td>
+            <td style="font-weight:500;">31&nbsp;500 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">31&nbsp;500 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(5)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(5)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(5)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(5)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Эржан</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Таргетолог</div>
+                
+            </td>
+            <td style="font-weight:500;">30&nbsp;000 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">30&nbsp;000 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(6)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(6)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(6)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(6)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Бегимай</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Менеджер по продажам</div>
+                
+            </td>
+            <td style="font-weight:500;">24&nbsp;499 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">24&nbsp;499 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(7)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(7)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(7)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(7)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Асема</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Менеджер по продажам</div>
+                
+            </td>
+            <td style="font-weight:500;">0 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="" style="font-weight:700">0 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(8)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(8)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(8)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(8)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Артур</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Менеджер по продажам</div>
+                
+            </td>
+            <td style="font-weight:500;">0 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="" style="font-weight:700">0 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(9)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(9)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(9)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(9)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Актан</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Мобилограф</div>
+                
+            </td>
+            <td style="font-weight:500;">3&nbsp;000 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">3&nbsp;000 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(10)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(10)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(10)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(10)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Надыр</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Мобилограф</div>
+                
+            </td>
+            <td style="font-weight:500;">22&nbsp;500 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">22&nbsp;500 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(11)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(11)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(11)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(11)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Азиза</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Амбассадор</div>
+                
+            </td>
+            <td style="font-weight:500;">19&nbsp;500 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">19&nbsp;500 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(12)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(12)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(12)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(12)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Гузаль</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Амбассадор</div>
+                
+            </td>
+            <td style="font-weight:500;">1&nbsp;500 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">1&nbsp;500 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(13)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(13)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(13)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(13)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Салима</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Амбассадор</div>
+                
+            </td>
+            <td style="font-weight:500;">3&nbsp;000 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">3&nbsp;000 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(14)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(14)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(14)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(14)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Сайкал</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Мобилограф</div>
+                
+            </td>
+            <td style="font-weight:500;">33&nbsp;000 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">33&nbsp;000 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(15)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(15)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(15)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(15)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Cristiano Ronaldo</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Руководитель отдела Крутости</div>
+                
+            </td>
+            <td style="font-weight:500;">0 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="" style="font-weight:700">0 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(16)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(16)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(16)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(16)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Эрлан Кокулов</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Амбассадор</div>
+                
+            </td>
+            <td style="font-weight:500;">8&nbsp;000 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="red" style="font-weight:700">8&nbsp;000 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(17)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(17)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(17)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(17)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Даяна</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Мобилограф</div>
+                
+            </td>
+            <td style="font-weight:500;">0 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="" style="font-weight:700">0 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(1778402937635)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(1778402937635)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(1778402937635)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(1778402937635)">✕</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">Lionel Messi</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Руководитель отдела Чмошности</div>
+                
+            </td>
+            <td style="font-weight:500;">0 сом</td>
+            <td class="green" style="font-weight:500;">0 сом</td>
+            <td class="" style="font-weight:700">0 сом</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(1778403754898)">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(1778403754898)">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(1778403754898)">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(1778403754898)">✕</button>
+                </div>
+            </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </div>
+    
+    <div class="card" id="add-worker-card" style="display:none; border-color: var(--primary);">
+      <div class="section-title">Новый сотрудник</div>
+      <div class="form-row">
+        <input id="w-name" placeholder="ФИО (например: Иван Иванов)">
+        <input id="w-role" placeholder="Должность (например: Монтажер)">
+      </div>
+      <div style="display:flex; gap:10px">
+        <button class="btn primary" onclick="addWorker()">Сохранить</button>
+        <button class="btn default" onclick="document.getElementById('add-worker-card').style.display='none'">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-new-project" class="section">
+    <div class="card">
+      <div class="section-title" id="form-title">Параметры проекта</div>
+      <input type="hidden" id="edit-index" value="-1">
+      <div class="form-row">
+        <div class="form-group"><label>Название проекта</label><input id="p-name" placeholder="Напр: Съемка Reels для Nike"></div>
+        <div class="form-group"><label>Бюджет (сом)</label><input id="p-amount" type="number" oninput="recalcPreview()" placeholder="0"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Клиент / Заказчик</label><input id="p-client" placeholder="Имя или компания"></div>
+        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div><label>Дата начала</label><input id="p-date-start" type="date"></div>
+            <div><label>Дата конца</label><input id="p-date-end" type="date"></div>
+        </div>
+      </div>
+      <div class="form-group">
+          <label>Заметка к проекту</label>
+          <textarea id="p-note" placeholder="Особенности проекта, ссылки на ТЗ, важные детали..."></textarea>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="section-title">Команда проекта</div>
+      <div id="pct-rows-container"></div>
+      <button class="btn edit small" style="margin-top: 10px;" onclick="addNewRowToProject()">+ Добавить участника</button>
+    </div>
+    
+    <div class="card" style="background: rgba(16, 185, 129, 0.05); border-color: var(--success);">
+      <div id="pct-total-info" class="total-pct green" style="font-size: 18px; font-weight: 800;">Прибыль компании: 0 сом</div>
+    </div>
+    
+    <div style="display: flex; gap: 15px; margin-bottom: 40px;">
+        <button class="btn primary" id="btn-save-project" onclick="createProject()" style="flex: 3; height: 50px; font-size: 16px;">Сохранить проект</button>
+        <button class="btn danger" id="btn-cancel-edit" onclick="resetForm()" style="flex: 1; display: none;">Отменить ред.</button>
+    </div>
+  </div>
+
+  <div id="tab-report" class="section">
+    <div id="report-content">
+        <div class="report-summary-grid">
+            <div class="report-card rev">
+                <div class="stat-label">ОБЩИЙ ОБОРОТ</div>
+                <div class="report-val blue">365&nbsp;500 сом</div>
+            </div>
+            <div class="report-card exp">
+                <div class="stat-label">ВСЕГО РАСХОДОВ (ЗП)</div>
+                <div class="report-val red">247&nbsp;510 сом</div>
+            </div>
+            <div class="report-card prof">
+                <div class="stat-label">ЧИСТАЯ ПРИБЫЛЬ</div>
+                <div class="report-val green">117&nbsp;990 сом</div>
+            </div>
+            <div class="report-card marg">
+                <div class="stat-label">РЕНТАБЕЛЬНОСТЬ</div>
+                <div class="report-val orange">32.3%</div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+<div id="worker-note-modal" class="modal-overlay" onclick="closeOnBackdrop(event, 'worker-note-modal')">
+    <div class="card">
+        <div class="section-title">Заметка о сотруднике</div>
+        <p id="wn-worker-name" style="margin-bottom: 20px; color: var(--info); font-weight: 600;"></p>
+        <textarea id="wn-text" placeholder="Личные данные, навыки, контакты..."></textarea>
+        <div class="flex-between" style="margin-top: 24px;">
+            <button class="btn default" onclick="closeModal('worker-note-modal')">Закрыть</button>
+            <button class="btn primary" id="wn-save-btn">Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<div id="shabashka-modal" class="modal-overlay" onclick="closeOnBackdrop(event, 'shabashka-modal')">
+    <div class="card">
+        <div class="section-title">Начислить бонус (Шабашку)</div>
+        <p id="sh-worker-name" style="margin-bottom: 20px; color: var(--warning); font-weight: 600;"></p>
+        <div class="form-group"><label>Сумма (сом)</label><input type="number" id="sh-amount" placeholder="0"></div>
+        <div class="form-group" style="margin-top: 15px;"><label>Комментарий</label><input type="text" id="sh-comment" placeholder="За какие заслуги..."></div>
+        <div class="flex-between" style="margin-top: 24px;">
+            <button class="btn default" onclick="closeModal('shabashka-modal')">Отмена</button>
+            <button class="btn warning" style="color:#fff;" id="sh-save-btn">Начислить</button>
+        </div>
+    </div>
+</div>
+
+<div id="payment-modal" class="modal-overlay" onclick="closeOnBackdrop(event, 'payment-modal')">
+    <div class="card">
+        <div class="section-title">Внести выплату (ЗП)</div>
+        <p id="pay-worker-name" style="margin-bottom: 20px; color: var(--success); font-weight: 600;"></p>
+        <div class="form-group"><label>Сумма выплаты (сом)</label><input type="number" id="pay-direct-amount" placeholder="0"></div>
+        <div class="flex-between" style="margin-top: 24px;">
+            <button class="btn default" onclick="closeModal('payment-modal')">Отмена</button>
+            <button class="btn success" id="pay-save-btn">Подтвердить</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const defaultWorkers = [
+    {id:1, name:'Рамиль Кадыров', role:'Руководитель', extra: [], manualPayments: [], note: ''},
+    {id:2, name:'Радмир Кокоджанов', role:'Босс', extra: [], manualPayments: [], note: ''},
+    {id:3, name:'Тариэль Жамалдинов', role:'Руководитель отдела маркетинга', extra: [], manualPayments: [], note: ''},
+    {id:4, name:'Арсен Абдырахманов', role:'Маркетолог', extra: [], manualPayments: [], note: ''},
+    {id:5, name:'Даткайым', role:'Мобилограф', extra: [], manualPayments: [], note: ''},
+    {id:6, name:'Эржан', role:'Таргетолог', extra: [], manualPayments: [], note: ''},
+    {id:7, name:'Бегимай', role:'Менеджер по продажам', extra: [], manualPayments: [], note: ''},
+    {id:8, name:'Асема', role:'Менеджер по продажам', extra: [], manualPayments: [], note: ''},
+    {id:9, name:'Артур', role:'Менеджер по продажам', extra: [], manualPayments: [], note: ''},
+    {id:10, name:'Актан', role:'Мобилограф', extra: [], manualPayments: [], note: ''},
+    {id:11, name:'Надыр', role:'Мобилограф', extra: [], manualPayments: [], note: ''},
+    {id:12, name:'Азиза', role:'Амбассадор', extra: [], manualPayments: [], note: ''},
+    {id:13, name:'Гузаль', role:'Амбассадор', extra: [], manualPayments: [], note: ''},
+    {id:14, name:'Салима', role:'Амбассадор', extra: [], manualPayments: [], note: ''},
+    {id:15, name:'Сайкал', role:'Мобилограф', extra: [], manualPayments: [], note: ''},
+    {id:16, name:'Cristiano Ronaldo', role:'Руководитель отдела Крутости', extra: [], manualPayments: [], note: ''},
+    {id:17, name:'Эрлан Кокулов', role:'Амбассадор', extra: [], manualPayments: [], note: ''}
+];
+
+let workers = [];
+let projects = [];
+let activeWorkerId = null;
+
+async function save() {
+  localStorage.setItem('smm_kadr_v9_db', JSON.stringify({ workers, projects }));
+  if (!window.firebaseDB) return;
+  try {
+    const { doc, setDoc } = window.firebaseTools;
+    await setDoc(doc(window.firebaseDB, "database", "main"), { workers, projects });
+  } catch (e) { console.error("Firebase save error:", e); }
+}
+
+async function load() {
+  try {
+    if (window.firebaseDB) {
+      const { doc, getDoc } = window.firebaseTools;
+      const snap = await getDoc(doc(window.firebaseDB, "database", "main"));
+      if (snap.exists()) {
+        const data = snap.data();
+        workers = data.workers || defaultWorkers;
+        projects = data.projects || [];
+        return;
+      }
+    }
+  } catch (e) { console.error("Firebase load error:", e); }
+
+  const data = localStorage.getItem('smm_kadr_v9_db');
+  if (data) {
+    const p = JSON.parse(data);
+    workers = p.workers || defaultWorkers;
+    projects = p.projects || [];
+  } else {
+    workers = defaultWorkers;
+    // Наполнение данными из фото для первого запуска
+    projects = [
+        { name: 'косметолог', amount: 12500, note: '', client: 'зарина', start: '2026-05-08', end: '2026-05-13', members: [{wid:13, salary:1500}, {wid:5, salary:1500}, {wid:3, salary:2310}, {wid:7, salary:1500}, {wid:6, salary:1000}], status: 'completed', companyAmount: 4690 },
+        { name: 'цветочный и одежда (одноразовый)', amount: 25000, note: '', client: 'венера', start: '2026-05-06', end: '2026-05-10', members: [{wid:14, salary:3000}, {wid:15, salary:3000}, {wid:3, salary:4620}, {wid:7, salary:2999}, {wid:6, salary:2000}], status: 'completed', companyAmount: 9381 },
+        { name: 'фастфуд', amount: 12500, note: '', client: 'нури', start: '2026-04-27', end: '2026-04-29', members: [{wid:3, salary:2000}, {wid:10, salary:1500}, {wid:6, salary:1000}, {wid:7, salary:2500}], status: 'completed', companyAmount: 5500 },
+        { name: 'юрист', amount: 10500, note: '', client: 'актандил', start: '2026-04-27', end: '2026-04-29', members: [{wid:12, salary:1500}, {wid:6, salary:1000}, {wid:11, salary:1500}, {wid:3, salary:500}, {wid:7, salary:1000}], status: 'completed', companyAmount: 5000 },
+        { name: 'электровелик (одноразовый)', amount: 8000, note: '', client: 'сохид', start: '2026-05-07', end: '2026-05-08', members: [{wid:4, salary:1000}, {wid:10, salary:1500}, {wid:1, salary:1000}, {wid:7, salary:500}], status: 'completed', companyAmount: 4000 },
+        { name: 'Yumi.kg', amount: 50000, note: '', client: 'алтынай', start: '2026-05-05', end: '2026-05-05', members: [{wid:5, salary:15000}, {wid:3, salary:8910}, {wid:7, salary:3000}, {wid:6, salary:5000}], status: 'completed', companyAmount: 18090 },
+        { name: 'Салон красоты', amount: 65000, note: '', client: 'перизат', start: '2026-04-20', end: '2026-05-20', members: [{wid:12, salary:18000}, {wid:3, salary:7920}, {wid:15, salary:15000}, {wid:7, salary:3000}, {wid:6, salary:5000}], status: 'completed', companyAmount: 16080 },
+        { name: 'Smile', amount: 70000, note: '', client: 'изабель', start: '2026-05-05', end: '2026-06-05', members: [{wid:5, salary:15000}, {wid:6, salary:5000}, {wid:2, salary:22210}, {wid:7, salary:3000}], status: 'completed', companyAmount: 24790 },
+        { name: 'эра хоум', amount: 50000, note: '', client: 'канышай', start: '2026-05-03', end: '2026-06-03', members: [{wid:17, salary:8000}, {wid:11, salary:15000}, {wid:7, salary:3000}, {wid:3, salary:900}, {wid:2, salary:1000}, {wid:6, salary:5000}, {wid:4, salary:5643}], status: 'completed', companyAmount: 11457 },
+        { name: 'мебельстан', amount: 50000, note: '', client: 'нурсултан', start: '2026-04-28', end: '2026-05-28', members: [{wid:3, salary:800}, {wid:4, salary:9698}, {wid:15, salary:15000}, {wid:7, salary:3000}, {wid:6, salary:5000}], status: 'completed', companyAmount: 16702 },
+        { name: 'психолог (одноразовый)', amount: 12000, note: '', client: 'екатерина', start: '2026-05-08', end: '2026-05-09', members: [{wid:7, salary:1500}, {wid:11, salary:6000}, {wid:3, salary:2000}], status: 'completed', companyAmount: 2500 }
+    ];
+  }
+}
+
+function fmt(n){ return Math.round(n || 0).toLocaleString('ru-RU') + ' сом'; }
+
+function showTab(name){
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    const btn = document.querySelector(`[onclick="showTab('${name}')"]`);
+    if(btn) btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-'+name).classList.add('active');
+    if(name === 'projects') renderProjects();
+    if(name === 'workers') renderWorkers();
+    if(name === 'report') renderReport();
+    updateGlobalStats();
+}
+
+function renderWorkers(){
+    const tb = document.getElementById('workers-tbody');
+    tb.innerHTML = workers.map(w => {
+        let earnedInProjects = 0;
+        let paidInProjects = 0;
+        projects.forEach(p => {
+            const m = p.members.find(x => x.wid === w.id);
+            if(m) { earnedInProjects += m.salary; paidInProjects += (m.paid || 0); }
+        });
+        const extraSum = w.extra.reduce((s, e) => s + e.amount, 0);
+        const manualPaidSum = w.manualPayments.reduce((s, p) => s + p.amount, 0);
+        const totalEarned = earnedInProjects + extraSum;
+        const totalPaid = paidInProjects + manualPaidSum;
+        const debt = totalEarned - totalPaid;
+
+        return `<tr>
+            <td>
+                <div style="font-weight:600; font-size:15px;">${w.name}</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${w.role}</div>
+                ${w.note ? `<div class="worker-table-note">📝 ${w.note}</div>` : ''}
+            </td>
+            <td style="font-weight:500;">${fmt(totalEarned)}</td>
+            <td class="green" style="font-weight:500;">${fmt(totalPaid)}</td>
+            <td class="${debt > 0 ? 'red' : ''}" style="font-weight:700">${fmt(debt)}</td>
+            <td>
+                <div class="action-bar">
+                    <button class="btn small success" onclick="openPaymentModal(${w.id})">💸 Выплата</button>
+                    <button class="btn small warning" onclick="openShabashkaModal(${w.id})">⚡ Бонус</button>
+                    <button class="btn small edit" onclick="openWorkerNoteModal(${w.id})">📝 Инфо</button>
+                    <button class="btn small danger" onclick="removeWorker(${w.id})">✕</button>
+                </div>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function renderProjects(){
+    const container = document.getElementById('projects-list');
+    if(!projects.length) return container.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted); padding: 40px;">Проектов пока нет. Создайте первый во вкладке "Новый проект".</div>';
+    
+    container.innerHTML = projects.map((p, idx) => {
+        const isCompleted = p.status === 'completed';
+        const dateRange = (p.start || p.end) ? `${p.start || '...'} — ${p.end || '...'}` : 'Срок не указан';
+        return `
+        <div class="card" style="${isCompleted ? 'opacity: 0.8; border-color: var(--success);' : ''}">
+            <div class="flex-between" style="align-items: flex-start;">
+                <div>
+                    <span class="status-badge ${isCompleted ? 'status-completed' : 'status-in-progress'}">
+                        ${isCompleted ? '✓ Выполнен' : '↻ В процессе'}
+                    </span>
+                    <div style="font-size:20px; font-weight:800; margin-top:10px">${p.name}</div>
+                    <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                        <span style="color:#fff;">👤 ${p.client || 'Без клиента'}</span> • 📅 ${dateRange}
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div class="blue" style="font-size:24px; font-weight:900">${fmt(p.amount)}</div>
+                    <div style="margin-top:10px; display:flex; gap:8px; justify-content: flex-end;">
+                        <button class="btn small ${isCompleted ? 'default' : 'success'}" onclick="toggleStatus(${idx})">
+                            ${isCompleted ? 'Вернуть в работу' : 'Завершить'}
+                        </button>
+                        <button class="btn edit small" onclick="editProject(${idx})">Ред.</button>
+                        <button class="btn danger small" onclick="deleteProject(${idx})">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            ${p.note ? `<div class="project-note">${p.note}</div>` : ''}
+
+            <div class="divider"></div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;">
+                ${p.members.map((m, mIdx) => {
+                    const w = workers.find(x => x.id === m.wid);
+                    const debt = m.salary - (m.paid || 0);
+                    return `
+                    <div class="worker-tag">
+                        <div class="tag-header">
+                            <span>${w ? w.name : 'Удален'}</span>
+                            <span class="blue">${fmt(m.salary)}</span>
+                        </div>
+                        <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                            <span>Оплачено: ${fmt(m.paid || 0)}</span>
+                            <span class="${debt > 0 ? 'red' : 'green'}" style="font-weight:600;">Остаток: ${fmt(debt)}</span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="pay-p-${idx}-m-${mIdx}" placeholder="Сумма" style="height:36px; padding: 0 10px;">
+                            <button class="btn small primary" style="height:36px;" onclick="recordProjPayment(${idx}, ${mIdx})">Внести</button>
+                        </div>
+                    </div>`;
+                }).join('')}
+            </div>
+            
+            <div class="divider"></div>
+            <div class="flex-between">
+                <span style="font-size:14px; color:var(--text-muted);">Прибыль компании:</span>
+                <span style="color:var(--success); font-weight:800; font-size:18px;">${fmt(p.companyAmount)}</span>
+            </div>
+        </div>`;
+    }).reverse().join('');
+}
+
+function openWorkerNoteModal(wid) { activeWorkerId = wid; const w = workers.find(x => x.id === wid); document.getElementById('wn-worker-name').textContent = w.name; document.getElementById('wn-text').value = w.note || ''; document.getElementById('worker-note-modal').style.display = 'flex'; }
+function openShabashkaModal(wid){ activeWorkerId = wid; document.getElementById('sh-worker-name').textContent = workers.find(x => x.id === wid).name; document.getElementById('shabashka-modal').style.display = 'flex'; }
+function openPaymentModal(wid){ activeWorkerId = wid; document.getElementById('pay-worker-name').textContent = workers.find(x => x.id === wid).name; document.getElementById('payment-modal').style.display = 'flex'; }
+function closeModal(id){ document.getElementById(id).style.display = 'none'; }
+function closeOnBackdrop(e, id) { if(e.target.id === id) closeModal(id); }
+
+function saveWorkerNote() { const w = workers.find(x => x.id === activeWorkerId); if(w) { w.note = document.getElementById('wn-text').value; save(); renderWorkers(); closeModal('worker-note-modal'); } }
+function saveShabashka(){ const amount = parseFloat(document.getElementById('sh-amount').value); if(!amount) return; workers.find(x => x.id === activeWorkerId).extra.push({ amount, comment: document.getElementById('sh-comment').value, date: new Date().toLocaleDateString() }); document.getElementById('sh-amount').value = ''; closeModal('shabashka-modal'); save(); renderWorkers(); updateGlobalStats(); }
+function saveDirectPayment(){ const amount = parseFloat(document.getElementById('pay-direct-amount').value); if(!amount) return; workers.find(x => x.id === activeWorkerId).manualPayments.push({ amount, date: new Date().toLocaleDateString() }); document.getElementById('pay-direct-amount').value = ''; closeModal('payment-modal'); save(); renderWorkers(); updateGlobalStats(); }
+
+function updateGlobalStats(){
+    let rev = projects.reduce((s,p) => s + p.amount, 0);
+    let pSal = projects.reduce((s,p) => s + p.members.reduce((ss,m)=>ss+m.salary, 0), 0);
+    let pPaid = projects.reduce((s,p) => s + p.members.reduce((ss,m)=>ss+(m.paid||0), 0), 0);
+    let extra = workers.reduce((s,w) => s + w.extra.reduce((ss,e)=>ss+e.amount, 0), 0);
+    let mPaid = workers.reduce((s,w) => s + w.manualPayments.reduce((ss,p)=>ss+p.amount, 0), 0);
+    
+    document.getElementById('gs-revenue').textContent = fmt(rev);
+    document.getElementById('gs-salaries').textContent = fmt(pSal + extra);
+    document.getElementById('gs-paid').textContent = fmt(pPaid + mPaid);
+    document.getElementById('gs-debt').textContent = fmt((pSal + extra) - (pPaid + mPaid));
+    document.getElementById('gs-profit').textContent = fmt(rev - pSal - extra);
+}
+
+function createProject(){
+    const name = document.getElementById('p-name').value;
+    const amount = parseFloat(document.getElementById('p-amount').value);
+    const note = document.getElementById('p-note').value;
+    const editIdx = parseInt(document.getElementById('edit-index').value);
+    if(!name || !amount) return alert('Укажите название и бюджет');
+    
+    const members = [];
+    document.querySelectorAll('.pct-row').forEach(row => {
+        const wid = parseInt(row.querySelector('.member-select').value);
+        const sal = parseFloat(row.querySelector('.member-salary').value) || 0;
+        let oldPaid = 0;
+        if(editIdx > -1) { const oldM = projects[editIdx].members.find(x => x.wid === wid); if(oldM) oldPaid = oldM.paid || 0; }
+        members.push({ wid, salary: sal, paid: oldPaid });
+    });
+
+    const data = { 
+        name, amount, note,
+        client: document.getElementById('p-client').value, 
+        start: document.getElementById('p-date-start').value, 
+        end: document.getElementById('p-date-end').value, 
+        members, 
+        status: editIdx > -1 ? projects[editIdx].status : 'in-progress', 
+        companyAmount: amount - members.reduce((s,m)=>s+m.salary, 0) 
+    };
+
+    if(editIdx > -1) projects[editIdx] = data; else projects.push(data);
+    save(); resetForm(); showTab('projects');
+}
+
+function addNewRowToProject(wid = null, salary = ''){
+    const container = document.getElementById('pct-rows-container');
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'pct-row';
+    const sortedWorkers = [...workers].sort((a,b)=>a.name.localeCompare(b.name));
+    const opts = sortedWorkers.map(w => `<option value="${w.id}" ${wid == w.id ? 'selected' : ''}>${w.name}</option>`).join('');
+    rowDiv.innerHTML = `<select class="member-select" onchange="recalcPreview()">${opts}</select><input type="number" class="member-salary" placeholder="Сумма ЗП" value="${salary}" oninput="recalcPreview()"><button class="btn danger" style="padding:0 15px;" onclick="this.parentElement.remove(); recalcPreview();">✕</button>`;
+    container.appendChild(rowDiv); recalcPreview();
+}
+
+function recalcPreview(){
+    const amount = parseFloat(document.getElementById('p-amount').value) || 0;
+    const totalSal = Array.from(document.querySelectorAll('.member-salary')).reduce((s, r) => s + (parseFloat(r.value) || 0), 0);
+    document.getElementById('pct-total-info').textContent = `Прибыль компании: ${fmt(amount - totalSal)}`;
+}
+
+function toggleStatus(idx) { projects[idx].status = projects[idx].status === 'completed' ? 'in-progress' : 'completed'; save(); renderProjects(); }
+
+function editProject(idx) {
+    const p = projects[idx]; 
+    document.getElementById('edit-index').value = idx; 
+    document.getElementById('p-name').value = p.name; 
+    document.getElementById('p-amount').value = p.amount;
+    document.getElementById('p-note').value = p.note || '';
+    document.getElementById('p-client').value = p.client || ''; 
+    document.getElementById('p-date-start').value = p.start || ''; 
+    document.getElementById('p-date-end').value = p.end || '';
+    document.getElementById('pct-rows-container').innerHTML = ''; 
+    p.members.forEach(m => addNewRowToProject(m.wid, m.salary));
+    document.getElementById('btn-cancel-edit').style.display = "inline-flex"; 
+    showTab('new-project');
+}
+
+function resetForm() { 
+    document.getElementById('edit-index').value = "-1"; 
+    document.getElementById('p-name').value = ''; 
+    document.getElementById('p-amount').value = ''; 
+    document.getElementById('p-note').value = '';
+    document.getElementById('p-client').value = '';
+    document.getElementById('p-date-start').value = '';
+    document.getElementById('p-date-end').value = '';
+    document.getElementById('pct-rows-container').innerHTML = ''; 
+    document.getElementById('btn-cancel-edit').style.display = "none";
+    addNewRowToProject(); 
+    recalcPreview();
+}
+
+function deleteProject(idx) { if(confirm('Удалить проект? Это действие нельзя отменить.')) { projects.splice(idx, 1); save(); renderProjects(); updateGlobalStats(); } }
+function recordProjPayment(pIdx, mIdx) { const val = parseFloat(document.getElementById(`pay-p-${pIdx}-m-${mIdx}`).value) || 0; if(val > 0) { projects[pIdx].members[mIdx].paid = (projects[pIdx].members[mIdx].paid || 0) + val; save(); renderProjects(); updateGlobalStats(); } }
+function addWorker(){ const n = document.getElementById('w-name').value; if(n) { workers.push({id: Date.now(), name: n, role: document.getElementById('w-role').value, extra: [], manualPayments: [], note: ''}); save(); renderWorkers(); document.getElementById('add-worker-card').style.display = 'none'; document.getElementById('w-name').value = ''; document.getElementById('w-role').value = ''; } }
+function removeWorker(id){ if(confirm('Точно удалить сотрудника? Его история может быть потеряна.')) { workers = workers.filter(w => w.id !== id); save(); renderWorkers(); updateGlobalStats(); } }
+function openAddWorker() { document.getElementById('add-worker-card').style.display = 'block'; document.getElementById('w-name').focus(); }
+
+document.getElementById('sh-save-btn').onclick = saveShabashka;
+document.getElementById('pay-save-btn').onclick = saveDirectPayment;
+document.getElementById('wn-save-btn').onclick = saveWorkerNote;
+
+(async () => {
+  await load();
+  showTab('projects');
+  if (!projects.length) addNewRowToProject();
+})();
+
+function renderReport() {
+    const container = document.getElementById('report-content');
+    let totalRevenue = projects.reduce((s, p) => s + p.amount, 0);
+    let totalProjectSalaries = projects.reduce((s, p) => s + p.members.reduce((ss, m) => ss + m.salary, 0), 0);
+    let totalExtra = workers.reduce((s, w) => s + w.extra.reduce((ss, e) => ss + e.amount, 0), 0);
+    let netProfit = totalRevenue - totalProjectSalaries - totalExtra;
+    let margin = totalRevenue > 0 ? ((netProfit / totalRevenue) * 100).toFixed(1) : 0;
+
+    container.innerHTML = `
+        <div class="report-summary-grid">
+            <div class="report-card rev">
+                <div class="stat-label">ОБЩИЙ ОБОРОТ</div>
+                <div class="report-val blue">${fmt(totalRevenue)}</div>
+            </div>
+            <div class="report-card exp">
+                <div class="stat-label">ВСЕГО РАСХОДОВ (ЗП)</div>
+                <div class="report-val red">${fmt(totalProjectSalaries + totalExtra)}</div>
+            </div>
+            <div class="report-card prof">
+                <div class="stat-label">ЧИСТАЯ ПРИБЫЛЬ</div>
+                <div class="report-val green">${fmt(netProfit)}</div>
+            </div>
+            <div class="report-card marg">
+                <div class="stat-label">РЕНТАБЕЛЬНОСТЬ</div>
+                <div class="report-val orange">${margin}%</div>
+            </div>
+        </div>
+    `;
+}
+</script>
+
+</body></html>

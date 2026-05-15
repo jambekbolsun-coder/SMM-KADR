@@ -1,0 +1,136 @@
+.footer {
+  background: #0a0a0a;
+  border-top: 1px solid #1f1f1f;
+  padding: 4rem 2rem 2rem;
+  font-family: 'Manrope', sans-serif;
+  color: #ccc;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+}
+
+/* Brand block */
+.footer__logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: #FF4D1C;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.footer__desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #666;
+  margin: 0 0 1.5rem;
+  max-width: 280px;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer__social-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.footer__social-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+.footer__social-btn.whatsapp {
+  background: #1a2e1a;
+  border: 1px solid #25a244;
+  color: #25a244;
+}
+.footer__social-btn.instagram {
+  background: #2a1a1f;
+  border: 1px solid #e1306c;
+  color: #e1306c;
+}
+
+/* Columns */
+.footer__col-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #FF4D1C;
+  margin: 0 0 1.2rem;
+}
+
+.footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__links a {
+  color: #777;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer__links a:hover { color: #fff; }
+
+.footer__links--info li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.footer__label {
+  font-size: 11px;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.footer__links--info span:not(.footer__label) {
+  font-size: 13px;
+  color: #777;
+}
+
+/* Bottom bar */
+.footer__bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid #1a1a1a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #444;
+}
+
+.footer__bottom-right { color: #333; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__top { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
